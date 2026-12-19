@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>jao tae</title>
+<meta name="claude:search" content="หน้าเว็บน่ารักโทนชมพูภาษาไทย เริ่มจากโหลดดิ้ง สแกนลายนิ้วมือ แล้วถามว่า คิดถึงกันไหม? กดปุ่มไม่คิดถึงครบ 5 ครั้งปุ่มจะหายไป เหลือแต่ปุ่มคิดถึง จากนั้นมีจดหมายพิมพ์ทีละตัวอักษร คล้ายเว็บขอเป็นแฟนที่แชร์กันใน TikTok">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fde6ee;--dot:#f7b6cb;--card:#fff7e6;--edge:#f06292;--ink:#8a3b55;--soft:#b9798f;--btn:#e91e8c;--btn2:#fbd3df;--tape:#f8bbd0;--sh:rgba(214,70,120,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a1c29;--dot:#5a2a3e;--card:#4a2634;--ink:#ffd9e5;--soft:#e8a9bf;--btn2:#6b3349;--tape:#a8486a;--sh:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#3a1c29;--dot:#5a2a3e;--card:#4a2634;--ink:#ffd9e5;--soft:#e8a9bf;--btn2:#6b3349;--tape:#a8486a;--sh:rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:18px 18px;font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none}
+.card{position:relative;width:min(88vw,360px);min-height:430px;background:var(--card);border:3px solid var(--edge);border-radius:26px;box-shadow:6px 6px 0 var(--edge),0 14px 30px var(--sh);padding:44px 22px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:pop .5s ease}
+.card:before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,var(--tape) 0 8px,#fff3 8px 16px);border-radius:3px;opacity:.9}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}}
+.mascot{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#ffd1e0,#f8a5c2);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;box-shadow:0 0 0 6px #ffd1e055}
+.mascot .h{position:absolute;font-size:18px;animation:fl 2s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+h1{font-size:23px;margin:0;line-height:1.4;font-weight:700}
+p{margin:0;font-size:15px;color:var(--soft);line-height:1.6}
+.bar{width:100%;height:16px;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:#fff}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f48fb1 0 8px,#f06292 8px 16px);transition:width .15s}
+button{font-family:inherit;border:2px solid var(--ink);color:#fff;background:var(--btn);border-radius:30px;padding:10px 26px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #a0145f;transition:transform .15s,font-size .25s,padding .25s,opacity .25s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a0145f}
+button.alt{background:var(--btn2);color:var(--ink);box-shadow:0 3px 0 var(--soft)}
+.fp{width:96px;height:96px;border-radius:50%;border:3px solid var(--edge);background:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;touch-action:none}
+.fp.on{animation:fl .5s infinite;box-shadow:0 0 0 8px rgba(240,98,146,.35)}
+.btns{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;margin-top:6px}
+#yes{font-size:calc(16px + var(--n,0)*5px);padding:calc(10px + var(--n,0)*4px) calc(26px + var(--n,0)*14px);max-width:100%}
+#no{font-size:calc(15px - var(--n,0)*1.5px);padding:calc(8px - var(--n,0)*1px) calc(20px - var(--n,0)*2px)}
+#no.gone{opacity:0;transform:scale(0);position:absolute;pointer-events:none}
+.letter{background:repeating-linear-gradient(transparent 0 31px,#cfe3c8 31px 32px),#fbfff0;border-radius:12px;padding:14px 16px;text-align:left;width:100%;min-height:250px;font-size:16px;line-height:32px;color:#8a3b55;white-space:pre-wrap;border:1px solid #d6e5c8}
+.fx{position:fixed;pointer-events:none;z-index:9;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x,0),-110vh) rotate(360deg);opacity:0}}
+.fall{animation:dn 3s linear forwards}
+@keyframes dn{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main class="card" id="card"></main>
+<script>
+// ===== แก้ข้อความตรงนี้ได้เลย =====
+var TXT = {
+  question: 'คิดถึงกันไหม?',
+  yes: 'คิดถึง 💗',
+  no: 'ไม่คิดถึง 😝',
+  hint: 'ถ้าคิดถึงกัน กดปุ่มใหญ่ ๆ ได้เลยนะ',
+  noHints: ['แน่ใจหรอ? 🥺','คิดดี ๆ อีกทีนะ 🥹','เราเสียใจนะ 😢','ครั้งสุดท้ายแล้วนะ 🥺','เอาคิดถึงเถอะนะ 💗'],
+  celebrate: ['คิดถึงเหมือนกัน',''],
+  letter: 'ถึง แต... 💗\n\nส่งมากวนให้รู้ว่าคิดถึงเฉย ๆ 😘😘',
+  final: ['😱😱😱']
+};
+// ==================================
+var card=document.getElementById('card'),MAX=5,timers=[];
+function clr(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function show(html){clr();card.innerHTML=html;card.style.animation='none';card.offsetHeight;card.style.animation=''}
+function mascot(extra){return '<div class="mascot" id="m">🐰'+(extra||'')+'</div>'}
+function float(e,chars,n){var r=e.getBoundingClientRect();for(var i=0;i<n;i++){var s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];s.style.left=(r.left+r.width*Math.random())+'px';s.style.top=(r.top+r.height/2)+'px';s.style.fontSize=(14+Math.random()*16)+'px';s.style.setProperty('--x',(Math.random()*120-60)+'px');document.body.appendChild(s);setTimeout(function(x){x.remove()},2500,s)}}
+function rain(){for(var i=0;i<40;i++){var s=document.createElement('span');s.className='fx fall';s.textContent=['💗','🎀','✨','🌸','💖'][i%5];s.style.left=Math.random()*100+'vw';s.style.top='0';s.style.fontSize=(14+Math.random()*14)+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.animationDuration=(2.5+Math.random()*2)+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()},6500,s)}}
+
+// 1) loading
+function loading(){
+  show(mascot()+'<h1>Loading......</h1><div class="bar"><i id="b"></i></div><p id="pc">0%</p><p>กำลังเตรียมอะไรบางอย่าง<br>ให้เธออยู่เลยนะ</p>');
+  var v=0,t=setInterval(function(){v=Math.min(100,v+Math.ceil(Math.random()*9));document.getElementById('b').style.width=v+'%';document.getElementById('pc').textContent=v+'%';if(v>=100){clearInterval(t);timers.push(setTimeout(intro,500))}},140);timers.push(t)
+}
+// 2) intro
+function intro(){
+  show(mascot()+'<h1>มีเรื่องสำคัญอยากถาม...</h1><p>ตั้งแต่เมื่อเธอทุกวันมันน่ารักไม่รู้ตัวเลย<br>เลยอยากถามจากใจจริงสักหน่อย</p><button id="go">แตะเพื่อไปต่อ</button>');
+  document.getElementById('go').onclick=scan
+}
+// 3) fingerprint
+function scan(){
+  show(mascot()+'<h1>ก่อนฟังคำถามสำคัญ<br>ขอสแกนความจริงใจหน่อยนะ</h1><div class="fp" id="fp">☝️</div><p id="st">แตะที่ลายนิ้วมือเลย 👆</p>');
+  var fp=document.getElementById('fp'),st=document.getElementById('st'),v=0,t=null;
+  function start(e){e.preventDefault();if(t)return;fp.classList.add('on');t=setInterval(function(){v+=4;st.textContent='กำลังสแกน... '+v+'%';if(v>=100){clearInterval(t);fp.classList.remove('on');st.textContent='ผ่านแล้ว 💗';timers.push(setTimeout(ask,700))}},60);timers.push(t)}
+  function stop(){if(v<100&&t){clearInterval(t);t=null;v=0;fp.classList.remove('on');st.textContent='ค้างไว้อีกนิดนะ 👆'}}
+  fp.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(function(ev){fp.addEventListener(ev,stop)})
+}
+// 4) question
+function ask(){
+  var n=0;
+  show(mascot()+'<h1>'+TXT.question+'</h1><p id="hint">'+TXT.hint+'</p><div class="btns"><button id="yes">'+TXT.yes+'</button><button id="no" class="alt">'+TXT.no+'</button></div>');
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),hint=document.getElementById('hint'),m=document.getElementById('m');
+  no.onclick=function(){
+    n++;card.style.setProperty('--n',n);yes.style.setProperty('--n',n);no.style.setProperty('--n',n);
+    hint.textContent=TXT.noHints[n-1];
+    m.textContent='🥺';float(m,['💗','💕'],6);
+    if(n>=MAX){no.classList.add('gone');setTimeout(function(){no.style.display='none'},300)}
+  };
+  yes.onclick=function(){rain();celebrate()}
+}
+// 5) celebrate
+function celebrate(){
+  show(mascot()+'<h1>'+TXT.celebrate[0]+'</h1><p>'+TXT.celebrate[1]+'</p><button id="rd">แตะเพื่ออ่านจดหมาย 💌</button>');
+  document.getElementById('m').textContent='🥰';
+  document.getElementById('rd').onclick=letter
+}
+// 6) letter
+function letter(){
+  show('<div class="letter" id="l"></div><button id="nx" class="hide">ต่อไป 💗</button>');
+  var l=document.getElementById('l'),i=0,t=setInterval(function(){l.textContent=TXT.letter.slice(0,++i);if(i>=TXT.letter.length){clearInterval(t);document.getElementById('nx').classList.remove('hide')}},55);timers.push(t);
+  document.getElementById('nx').onclick=end
+}
+// 7) end
+function end(){
+  show(mascot()+'<div style="font-size:64px;line-height:1.2">'+TXT.final[0]+'</div><button id="again">อ่านอีกครั้ง 💌</button>');
+  document.getElementById('m').textContent='🥰';rain();
+  document.getElementById('again').onclick=letter
+}
+loading();
+</script>
+</body>
+</html>
